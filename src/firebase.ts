@@ -24,7 +24,12 @@ export const signInWithGoogle = async () => {
     } else if (error.code === 'auth/cancelled-popup-request') {
       throw new Error("Anmeldung abgebrochen.");
     } else if (error.code === 'auth/unauthorized-domain') {
-      throw new Error("Diese Domain ist nicht für die Anmeldung autorisiert. Bitte prüfe die Firebase-Konfiguration.");
+      const host = typeof window !== 'undefined' ? window.location.hostname : '';
+      throw new Error(
+        host
+          ? `Diese Domain (${host}) ist noch nicht in Firebase Authentication unter „Autorisierte Domains“ eingetragen.`
+          : "Diese Domain ist nicht für die Anmeldung autorisiert. Bitte prüfe die Firebase-Konfiguration."
+      );
     }
     throw error;
   }

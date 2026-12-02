@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import fs from 'node:fs';
 import http from 'node:http';
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
@@ -806,6 +807,10 @@ Write in GERMAN. Address the user as "Du".`;
     }
   });
 
+  app.get('/api/health', (_req: Request, res: Response) => {
+    res.json({ ok: true });
+  });
+
   registerHealthOAuthRoutes(app);
 
   app.all('/api/*', (_req: Request, res: Response) => {
@@ -818,8 +823,13 @@ Write in GERMAN. Address the user as "Du".`;
   });
 
   const httpServer = http.createServer(app);
+  const distPath = path.resolve(__dirname, 'dist');
+  const hasBuiltDist = fs.existsSync(path.join(distPath, 'index.html'));
+  const serveStaticProduction =
+    process.env.NODE_ENV === 'production' ||
+    (!process.env.NODE_ENV && hasBuiltDist);
 
-  if (process.env.NODE_ENV !== 'production') {
+  if (!serveStaticProduction) {
     let viteMiddlewares: ((req: Request, res: Response, next: NextFunction) => void) | null = null;
     const viteReady = (async () => {
       const { createServer: createViteServer } = await import('vite');
@@ -855,7 +865,6 @@ Write in GERMAN. Address the user as "Du".`;
       }
     });
   } else {
-    const distPath = path.resolve(__dirname, 'dist');
     app.use(express.static(distPath));
     app.get('*', (_req: Request, res: Response) => {
       res.sendFile(path.join(distPath, 'index.html'));

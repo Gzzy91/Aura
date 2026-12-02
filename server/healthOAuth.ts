@@ -1691,7 +1691,7 @@ export function registerHealthOAuthRoutes(app: Express) {
         authMode: null,
         callbackUrl: cfg.callbackUrl,
         error:
-          'Garmin Connect ist noch nicht konfiguriert. Bitte hinterlege GARMIN_PERSONAL_API_KEY in Settings > Secrets und lade die App neu.',
+          'Garmin Connect ist noch nicht konfiguriert. Hinterlege GARMIN_PERSONAL_API_KEY in den Server-Secrets (AI Studio Settings > Secrets bzw. in Cloud Run unter Variablen & Secrets) und lade die App neu.',
       });
       return;
     }

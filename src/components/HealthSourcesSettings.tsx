@@ -479,6 +479,21 @@ export function HealthSourcesSettings() {
           </div>
         </div>
 
+        {providerStatus?.backendAvailable === false && !providerBackendError && (
+          <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-100 leading-relaxed space-y-1.5">
+            <div className="font-bold text-amber-300">
+              Statische Live-Vorschau ohne Backend-Server
+            </div>
+            <p className="text-neutral-300">
+              In dieser geteilten statischen Ansicht (<code className="text-amber-300">ais-pre-…</code>) läuft kein
+              Node-Server für Garmin Connect. Um Garmin Connect und den AI-Coach auch im Produktivbetrieb
+              genauso wie in der Preview zu nutzen, veröffentliche die App Full-Stack über{' '}
+              <strong className="text-white">Cloud Run</strong> und hinterlege dort die Variable{' '}
+              <code className="text-amber-300">GARMIN_PERSONAL_API_KEY</code>.
+            </p>
+          </div>
+        )}
+
         {providerBackendError && (
           <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-200 leading-relaxed">
             {providerBackendError}
@@ -526,9 +541,10 @@ export function HealthSourcesSettings() {
                   <strong>Schlüssel erstellen</strong>.
                 </li>
                 <li>
-                  Kopiere den einmalig angezeigten Schlüssel und hinterlege ihn in den AI Studio{' '}
-                  <strong>Settings &gt; Secrets</strong> unter dem Namen{' '}
-                  <code className="text-amber-300 font-semibold">GARMIN_PERSONAL_API_KEY</code>.
+                  Kopiere den einmalig angezeigten Schlüssel und hinterlege ihn in den Server-Secrets
+                  unter <code className="text-amber-300 font-semibold">GARMIN_PERSONAL_API_KEY</code>{' '}
+                  (in der AI Studio Preview unter <strong>Settings &gt; Secrets</strong> bzw. im
+                  Produktivbetrieb unter <strong>Cloud Run &rarr; Variablen &amp; Secrets</strong>).
                 </li>
                 <li>
                   Lade die App neu &ndash; Garmin Connect synchronisiert dann Schlaf, HRV, Body
